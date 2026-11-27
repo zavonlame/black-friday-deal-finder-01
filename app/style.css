@@ -1,0 +1,154 @@
+/* DealHound: a midnight-sale board — deep navy, amber sale tags, white
+   cards. Built for a glance: the discount is the biggest thing on a card,
+   the verdict chip sits beside it, and the store link is one tap away. */
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #0d1526;
+  color: #e8ecf4;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.45;
+}
+a { color: #ffcf5c; }
+a:hover { color: #ffe08a; }
+
+.top {
+  padding: 18px 20px 14px;
+  background: linear-gradient(180deg, #131f3a, #0d1526);
+  border-bottom: 3px solid #f5a623;
+}
+.brand {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #fff;
+  text-decoration: none;
+}
+.brand span {
+  font-size: 15px;
+  font-weight: 600;
+  color: #f5a623;
+  letter-spacing: 0;
+}
+.tagline { margin: 2px 0 0; color: #aab4c8; font-size: 14px; }
+
+main { max-width: 1120px; margin: 0 auto; padding: 0 16px 32px; }
+footer {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px 32px;
+  color: #93a0b8;
+  font-size: 13px;
+}
+
+.hero { padding: 20px 4px 8px; }
+.hero h1 { margin: 0 0 8px; font-size: 30px; line-height: 1.15; color: #fff; }
+.hero p { margin: 0 0 8px; color: #c3ccdd; max-width: 760px; }
+.hero-stats { color: #ffcf5c; font-size: 15px; }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 18px;
+  padding: 12px;
+  background: #16213a;
+  border: 1px solid #26355a;
+  border-radius: 10px;
+}
+.filters input, .filters select {
+  padding: 9px 10px;
+  border: 1px solid #3a4a6e;
+  border-radius: 7px;
+  background: #0d1526;
+  color: #e8ecf4;
+  font: inherit;
+  font-size: 14px;
+}
+.filters input { flex: 2 1 220px; min-width: 180px; }
+.filters select { flex: 1 1 130px; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+.card {
+  background: #fff;
+  color: #1a2233;
+  border-radius: 12px;
+  padding: 14px 16px 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+.card h3 { margin: 8px 0 2px; font-size: 18px; line-height: 1.25; }
+.card h3 a { color: #12203c; text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.meta { margin: 0 0 8px; color: #5a6a86; font-size: 14px; }
+.prices { margin: 0 0 8px; }
+.now { font-size: 26px; font-weight: 800; color: #0d1526; }
+.was { color: #8a97ad; text-decoration: line-through; font-size: 16px; }
+.save { color: #0a7a3d; font-weight: 700; font-size: 15px; }
+.checked { margin: 0 0 10px; color: #6b7a94; font-size: 12.5px; }
+.go {
+  display: inline-block;
+  padding: 8px 14px;
+  background: #f5a623;
+  color: #231600;
+  font-weight: 700;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 14px;
+}
+.go:hover { background: #ffcf5c; color: #231600; }
+
+.card-top { display: flex; gap: 8px; align-items: center; }
+.pct {
+  background: #d61f2c;
+  color: #fff;
+  font-weight: 800;
+  font-size: 17px;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+.verdict {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  padding: 4px 8px;
+  border-radius: 20px;
+}
+.v-new-low { background: #0a7a3d; color: #fff; }
+.v-strong { background: #e8f5e9; color: #0a7a3d; border: 1px solid #0a7a3d; }
+.v-decent { background: #fff4d6; color: #7a5b00; border: 1px solid #d9a400; }
+.v-routine { background: #eef1f6; color: #5a6a86; border: 1px solid #c3ccdd; }
+
+.detail {
+  background: #fff;
+  color: #1a2233;
+  border-radius: 12px;
+  padding: 20px 22px 24px;
+  margin-top: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+.detail h1 { margin: 8px 0 2px; font-size: 28px; line-height: 1.2; }
+.detail .prices.big .now { font-size: 38px; }
+.detail .prices.big .was { font-size: 20px; }
+.detail h2 { font-size: 18px; margin: 18px 0 6px; }
+.detail p { margin: 0 0 8px; }
+.detail .back { margin: 0 0 10px; }
+.detail .back a { color: #2a5db0; }
+.compare ul { margin: 0; padding-left: 20px; }
+.compare li { margin-bottom: 6px; }
+.why p, .proof p { color: #33405a; }
+.empty { padding: 30px 4px; color: #c3ccdd; font-size: 17px; }
+
+@media (max-width: 640px) {
+  .brand { font-size: 23px; }
+  .hero h1 { font-size: 24px; }
+  .grid { grid-template-columns: 1fr; }
+  .filters input { flex-basis: 100%; }
+  .detail { padding: 16px; }
+  .detail h1 { font-size: 22px; }
+  .detail .prices.big .now { font-size: 30px; }
+}
